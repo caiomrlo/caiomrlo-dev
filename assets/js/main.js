@@ -91,25 +91,16 @@
       scale: 1,
       opacity: 1,
       duration: 0.8
-    })
-      .to(
-        '[data-reveal]',
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.72,
-          stagger: 0.055
-        },
-        '-=0.55'
-      );
-
-    // Subtle continuous rotation on the royal-blue avatar ring
-    gsap.to('.cm-avatar__ring', {
-      rotation: 360,
-      duration: 22,
-      repeat: -1,
-      ease: 'none'
-    });
+    }).to(
+      '[data-reveal]',
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.72,
+        stagger: 0.055
+      },
+      '-=0.55'
+    );
 
     // Subtle ambient breathing on background photo
     gsap.to('.cm-ambient__img', {
@@ -118,6 +109,202 @@
       repeat: -1,
       yoyo: true,
       ease: 'sine.inOut'
+    });
+  }
+
+  /* Solid Royal-Blue Organic Wave Corona Behind Avatar (GSAP Ticker + Spline)
+     ====================================================================== */
+  function initAvatarCurves() {
+    const avatar = document.getElementById('profileAvatar');
+    const svgEl = avatar ? avatar.querySelector('.cm-avatar__svg') : null;
+    const frameEl = avatar ? avatar.querySelector('.cm-avatar__frame') : null;
+    const blobPath = document.getElementById('avatarWaveBlob');
+
+    if (!avatar || !svgEl || !blobPath) return;
+
+    const CX = 120;
+    const CY = 120;
+    const LOBES = 8; // 8 ondas amplas e bem arredondadas (menos pontudas)
+    const NUM_POINTS = LOBES * 2;
+    const VALLEY_BASE = 80; // levemente fora do raio da foto (~70.2 no viewBox 240)
+    const PEAK_BASE = 89;
+
+    // Perfil orgânico suave para cada onda
+    const pointSeeds = Array.from({ length: NUM_POINTS }, (_, i) => {
+      const isPeak = i % 2 === 0;
+      const lobeIndex = Math.floor(i / 2);
+      const peakWeights = [1.18, 0.94, 1.08, 0.9, 1.14, 0.96, 1.1, 0.92];
+      return {
+        isPeak,
+        baseR: isPeak ? PEAK_BASE + (peakWeights[lobeIndex % peakWeights.length] - 1) * 14 : VALLEY_BASE,
+        amp1: isPeak ? 3.8 + (lobeIndex % 3) * 1.1 : 1.5,
+        amp2: isPeak ? 2.2 + ((lobeIndex + 1) % 3) * 0.8 : 0.85,
+        speed1: 0.65 + (lobeIndex % 4) * 0.12,
+        speed2: 1.08 + ((lobeIndex + 2) % 3) * 0.14,
+        phase1: i * 1.42,
+        phase2: i * 2.35
+      };
+    });
+
+    // Estado interativo suavizado com GSAP
+    const state = {
+      time: 0,
+      rotation: 0,
+      mouseAngle: 0,
+      mouseInfluence: 0,
+      clickRipple: 0,
+      clickPhase: 0
+    };
+
+    // Converte pontos em path SVG fechado ultra-suave (Catmull-Rom -> Cubic Bézier)
+    function buildSmoothClosedPath(pts) {
+      const len = pts.length;
+      const tension = 0.25;
+      let d = `M ${pts[0].x.toFixed(2)},${pts[0].y.toFixed(2)}`;
+
+      for (let i = 0; i < len; i++) {
+        const p0 = pts[(i - 1 + len) % len];
+        const p1 = pts[i];
+        const p2 = pts[(i + 1) % len];
+        const p3 = pts[(i + 2) % len];
+
+        const cp1x = p1.x + (p2.x - p0.x) * tension;
+        const cp1y = p1.y + (p2.y - p0.y) * tension;
+        const cp2x = p2.x - (p3.x - p1.x) * tension;
+        const cp2y = p2.y - (p3.y - p1.y) * tension;
+
+        d += ` C ${cp1x.toFixed(2)},${cp1y.toFixed(2)} ${cp2x.toFixed(2)},${cp2y.toFixed(2)} ${p2.x.toFixed(2)},${p2.y.toFixed(2)}`;
+      }
+
+      return `${d} Z`;
+    }
+
+    function renderBlobFrame() {
+      const pts = [];
+      const angleStep = (Math.PI * 2) / NUM_POINTS;
+
+      for (let i = 0; i < NUM_POINTS; i++) {
+        const seed = pointSeeds[i];
+        const angle = i * angleStep + state.rotation;
+
+        // Oscilação suave contínua de cada onda/montanha
+        const wave =
+          Math.sin(state.time * seed.speed1 + seed.phase1) * seed.amp1 +
+          Math.cos(state.time * seed.speed2 + seed.phase2) * seed.amp2;
+
+        // Interação suave com a direção do mouse (ondas voltadas ao ponteiro crescem suavemente)
+        let mousePull = 0;
+        if (state.mouseInfluence > 0.001) {
+          let diff = angle - state.mouseAngle;
+          while (diff > Math.PI) diff -= Math.PI * 2;
+          while (diff < -Math.PI) diff += Math.PI * 2;
+          const focus = Math.pow(Math.max(0, Math.cos(diff)), 1.8);
+          mousePull = focus * state.mouseInfluence * (seed.isPeak ? 9.5 : 4.5);
+        }
+
+        // Onda suave ao clicar/tocar
+        const ripple =
+          state.clickRipple > 0.001
+            ? Math.sin(angle * 3 - state.clickPhase) * state.clickRipple * (seed.isPeak ? 6.5 : 3.2)
+            : 0;
+
+        const r = Math.max(74, seed.baseR + wave + mousePull + ripple);
+        pts.push({
+          x: CX + Math.cos(angle) * r,
+          y: CY + Math.sin(angle) * r
+        });
+      }
+
+      blobPath.setAttribute('d', buildSmoothClosedPath(pts));
+    }
+
+    // Desenha o estado inicial imediatamente
+    renderBlobFrame();
+
+    if (!hasGSAP || prefersReducedMotion) return;
+
+    // Loop 60fps gerenciado pelo GSAP Ticker
+    gsap.ticker.add((_, deltaTime) => {
+      const dt = Math.min(deltaTime, 50) / 1000;
+      state.time += dt;
+      state.rotation += dt * 0.085; // rotação orgânica bem lenta e suave
+      renderBlobFrame();
+    });
+
+    // Parallax e resposta suave ao mouse (em toda a área próxima ao avatar)
+    const svgXTo = gsap.quickTo(svgEl, 'x', { duration: 0.7, ease: 'power3.out' });
+    const svgYTo = gsap.quickTo(svgEl, 'y', { duration: 0.7, ease: 'power3.out' });
+
+    function updateMouseAngle(clientX, clientY) {
+      const rect = avatar.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const dx = clientX - cx;
+      const dy = clientY - cy;
+      const dist = Math.hypot(dx, dy);
+
+      // Reage suavemente quando o mouse se aproxima até ~210px do centro da foto
+      const maxDist = 210;
+      if (dist < maxDist) {
+        const proximity = 1 - dist / maxDist;
+        state.mouseAngle = Math.atan2(dy, dx);
+        gsap.to(state, {
+          mouseInfluence: Math.min(1, proximity * 1.25),
+          duration: 0.55,
+          ease: 'power2.out',
+          overwrite: 'auto'
+        });
+        svgXTo((dx / maxDist) * 7);
+        svgYTo((dy / maxDist) * 7);
+      } else if (state.mouseInfluence > 0.005) {
+        gsap.to(state, {
+          mouseInfluence: 0,
+          duration: 0.85,
+          ease: 'power2.out',
+          overwrite: 'auto'
+        });
+        svgXTo(0);
+        svgYTo(0);
+      }
+    }
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('mousemove', (event) => {
+        updateMouseAngle(event.clientX, event.clientY);
+      });
+
+      document.addEventListener('mouseleave', () => {
+        gsap.to(state, { mouseInfluence: 0, duration: 0.8, ease: 'power2.out' });
+        svgXTo(0);
+        svgYTo(0);
+      });
+    }
+
+    // Clique / toque: pulso orgânico suave nas ondas
+    function triggerBlobRipple() {
+      gsap.killTweensOf(state, 'clickRipple,clickPhase');
+      state.clickPhase = 0;
+      gsap.fromTo(
+        state,
+        { clickRipple: 1 },
+        { clickRipple: 0, clickPhase: Math.PI * 3.5, duration: 1.25, ease: 'power3.out' }
+      );
+
+      if (frameEl) {
+        gsap.fromTo(
+          frameEl,
+          { scale: 0.96 },
+          { scale: 1, duration: 0.7, ease: 'elastic.out(1, 0.5)' }
+        );
+      }
+    }
+
+    avatar.addEventListener('click', triggerBlobRipple);
+    avatar.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        triggerBlobRipple();
+      }
     });
   }
 
@@ -399,5 +586,6 @@
   /* Boot
      ====================================================================== */
   initEntranceAnimation();
+  initAvatarCurves();
   initMagneticElements();
 })();

@@ -44,8 +44,38 @@
     <section class="cm-hero" aria-label="Perfil e materiais">
       <!-- Profile Block -->
       <div class="cm-profile">
-        <div class="cm-avatar" data-reveal-avatar>
-          <div class="cm-avatar__ring" aria-hidden="true"></div>
+        <div class="cm-avatar" id="profileAvatar" data-reveal-avatar role="button" tabindex="0" aria-label="Interagir com as ondas ao redor da foto">
+          <svg
+            class="cm-avatar__svg"
+            viewBox="0 0 240 240"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="cmBlobRoyal" cx="35%" cy="28%" r="74%">
+                <stop offset="0%" stop-color="#93C5FD" stop-opacity="0.52"/>
+                <stop offset="42%" stop-color="#3B82F6" stop-opacity="0.44"/>
+                <stop offset="78%" stop-color="#2563EB" stop-opacity="0.5"/>
+                <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0.34"/>
+              </radialGradient>
+              <linearGradient id="cmBlobGlassEdge" x1="15%" y1="10%" x2="85%" y2="90%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+                <stop offset="45%" stop-color="#93C5FD" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.18"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Ondas orgânicas em azul royal com estilo Liquid Glass -->
+            <path
+              id="avatarWaveBlob"
+              class="cm-avatar__blob"
+              fill="url(#cmBlobRoyal)"
+              stroke="url(#cmBlobGlassEdge)"
+              stroke-width="1.35"
+              d="M 120,24 A 96,96 0 1,0 120.01,24 Z"
+            />
+          </svg>
+
           <div class="cm-avatar__frame">
             <picture>
               <source srcset="assets/img/avatar.webp" type="image/webp">
@@ -55,6 +85,7 @@
                 class="cm-avatar__img"
                 width="124"
                 height="124"
+                draggable="false"
                 decoding="async"
                 fetchpriority="high"
               >
@@ -184,8 +215,8 @@
   </div>
 
   <!-- GSAP & Plugins -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/CustomEase.min.js" defer></script>
 
   <!-- Main Script -->
   <script src="assets/js/main.js" defer></script>
