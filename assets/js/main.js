@@ -22,25 +22,40 @@
     'otimizar-pc-ia': {
       title: 'Otimizar PC com IA',
       subtitle:
-        'Copie e cole os prompts abaixo na sua IA favorita (ChatGPT, Claude ou Gemini) para diagnosticar gargalos e melhorar a performance do seu computador com segurança.',
+        'Copie e cole os prompts abaixo no ChatGPT, Antigravity ou Claude. Comece pelo prompt de armazenamento e depois rode o de desempenho.',
       blocks: [
         {
           type: 'prompt',
-          title: 'Diagnóstico completo de performance (Windows)',
-          content:
-            'Atue como um engenheiro especialista em otimização de Windows. Meu PC tem a seguinte configuração: [CPU, RAM, GPU, SSD/HD e versão do Windows]. Meu objetivo principal é [jogos / programação / edição / uso geral]. Liste um passo a passo seguro e reversível para reduzir uso de RAM/CPU em segundo plano, otimizar inicialização e configurar energia sem quebrar recursos essenciais do sistema.'
+          title: '1. Análise e limpeza de armazenamento (Windows)',
+          content: `Analise o armazenamento deste computador Windows e me ajude a liberar espaço.
+
+1. Comece só com leitura: discos, espaço livre, maiores pastas e arquivos, caches, temporários, versões antigas de programas, Docker/WSL e arquivos de sistema.
+2. Verifique a saúde dos discos (SMART, TRIM, chkdsk /scan) e a integridade do Windows (DISM e SFC).
+3. Mostre uma tabela com item, espaço recuperável, risco e efeito de apagar. Separe o seguro do que depende do meu uso e inclua truques, como compactar ou mover para outro disco.
+4. Peça minha permissão antes de apagar, mover ou alterar qualquer coisa. Nunca toque em arquivos pessoais, bancos de dados ou itens essenciais do Windows.
+5. Se precisar de administrador, agrupe os comandos em um único pedido do UAC.
+6. Para o que o terminal não resolve, pergunte se quero o passo a passo ou que você use o computador.
+
+No final, compare o espaço antes e depois.`
         },
         {
           type: 'prompt',
-          title: 'Script PowerShell seguro de limpeza',
-          content:
-            'Gere um script PowerShell comentado e 100% seguro para limpar arquivos temporários, cache do Windows Update e logs antigos, exibindo antes e depois quanto espaço foi liberado. Não remova arquivos pessoais e inclua uma confirmação antes de executar cada etapa.'
+          title: '2. Análise e otimização de desempenho (programas e jogos)',
+          content: `Analise o desempenho deste computador Windows e me ajude a melhorá-lo em programas e jogos.
+
+1. Comece só com leitura: processador, RAM, placa de vídeo, drivers, inicialização, serviços, processos pesados e erros.
+2. Confira o que afeta jogos: plano de energia, taxa de atualização dos monitores, Modo de Jogo, HAGS, drivers desatualizados.
+3. Mostre uma tabela por impacto, com ganho esperado, risco e como desfazer. Diga qual peça é o gargalo e não prometa ganhos sem base.
+4. Peça minha permissão antes de alterar qualquer coisa. Avise se reduzir a segurança. Evite overclock, "otimizadores" e limpeza de registro.
+5. Se precisar de administrador, agrupe os comandos em um único pedido do UAC.
+
+No final, confira cada ajuste e diga se preciso reiniciar.`
         },
         {
           type: 'callout',
-          title: 'Espaço reservado para novos conteúdos:',
+          title: 'Dica do vídeo:',
           text:
-            'este bloco é um exemplo pronto. Você pode adicionar novos prompts, links de ferramentas ou guias completos editando o objeto MODAL_CONTENTS em assets/js/main.js.'
+            'para uma análise mais rápida, informe no prompt qual disco deseja verificar (ex.: "analise apenas o disco C:"). A IA sempre vai listar os riscos e pedir sua permissão antes de alterar qualquer arquivo.'
         }
       ]
     }
@@ -357,7 +372,7 @@
             <button
               type="button"
               class="cm-copy-btn"
-              data-copy-text="${escapeHtml(block.content)}"
+              data-copy-prompt
               aria-label="Copiar prompt: ${escapeHtml(block.title)}"
             >
               <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -429,11 +444,13 @@
   /* Copy-to-Clipboard Action inside Prompt Cards
      ====================================================================== */
   function bindCopyButtons() {
-    const copyBtns = modalContent.querySelectorAll('[data-copy-text]');
+    const copyBtns = modalContent.querySelectorAll('[data-copy-prompt]');
 
     copyBtns.forEach((btn) => {
       btn.addEventListener('click', async () => {
-        const text = btn.getAttribute('data-copy-text') || '';
+        const card = btn.closest('.cm-prompt-card');
+        const codeEl = card ? card.querySelector('.cm-prompt-card__code') : null;
+        const text = codeEl ? codeEl.textContent : '';
         const label = btn.querySelector('span');
 
         try {
