@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caio Murillo Dev — Links &amp; Materiais</title>
+  <meta name="description" content="Caio Murillo Dev — Dev há mais de 8 anos. Materiais, prompts e links úteis.">
+  <meta name="theme-color" content="#050609">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Caio Murillo Dev">
+  <meta property="og:description" content="Dev há mais de 8 anos • Materiais e links rápidos.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/avatar.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="cm-body">
+  <!-- Ambient Visual Layer (Full Bleed) -->
+  <div class="cm-ambient" aria-hidden="true">
+    <div class="cm-ambient__glow cm-ambient__glow--primary"></div>
+    <div class="cm-ambient__glow cm-ambient__glow--secondary"></div>
+    <div class="cm-ambient__grid"></div>
+    <div class="cm-ambient__grain"></div>
+  </div>
+
+  <!-- Full-Bleed Main Section -->
+  <main class="cm-stage" id="homeStage">
+    <!-- Top Minimal Bar -->
+    <header class="cm-topbar" data-reveal>
+      <div class="cm-brand">
+        <span class="cm-brand__dot" aria-hidden="true"></span>
+        <span class="cm-brand__text">CAIOMRLO.DEV</span>
+      </div>
+
+      <!-- Instagram Quick Link (atualize o @ se necessário) -->
+      <a
+        href="https://instagram.com/caiomrlo.dev"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="cm-insta-pill"
+        aria-label="Seguir Caio Murillo Dev no Instagram"
+        data-magnetic
+      >
+        <svg class="cm-insta-pill__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" stroke="currentColor" stroke-width="1.75"/>
+          <circle cx="12" cy="12" r="4.25" stroke="currentColor" stroke-width="1.75"/>
+          <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/>
+        </svg>
+        <span class="cm-insta-pill__label">Instagram</span>
+      </a>
+    </header>
+
+    <!-- Core Editorial Content -->
+    <section class="cm-hero" aria-label="Perfil e links">
+      <!-- Profile Block -->
+      <div class="cm-profile">
+        <div class="cm-avatar" data-reveal-avatar>
+          <div class="cm-avatar__ring" aria-hidden="true"></div>
+          <div class="cm-avatar__frame">
+            <picture>
+              <source srcset="assets/img/avatar.webp" type="image/webp">
+              <img
+                src="assets/img/avatar.jpg"
+                alt="Foto de perfil de Caio Murillo Dev"
+                class="cm-avatar__img"
+                width="124"
+                height="124"
+                decoding="async"
+                fetchpriority="high"
+              >
+            </picture>
+          </div>
+        </div>
+
+        <div class="cm-identity">
+          <h1 class="cm-identity__name" data-reveal>Caio Murillo Dev</h1>
+          <p class="cm-identity__bio" data-reveal>
+            <span class="cm-identity__badge">Dev há mais de 8 anos</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Curated Links / Resources -->
+      <nav class="cm-links" aria-label="Materiais e links úteis">
+        <div class="cm-links__header" data-reveal>
+          <span class="cm-links__kicker">MATERIAIS &amp; LINKS</span>
+          <span class="cm-links__line" aria-hidden="true"></span>
+        </div>
+
+        <ul class="cm-links__list">
+          <!--
+            PADRÃO REUTILIZÁVEL:
+            Para adicionar um novo botão de material, duplique este <li>,
+            altere o atributo data-modal-trigger="seu-id" e cadastre o conteúdo
+            em MODAL_CONTENTS no arquivo assets/js/main.js.
+          -->
+          <li class="cm-links__item" data-reveal>
+            <button
+              type="button"
+              class="cm-action-card cm-action-card--featured"
+              data-modal-trigger="otimizar-pc-ia"
+              data-magnetic
+            >
+              <span class="cm-action-card__shine" aria-hidden="true"></span>
+              <span class="cm-action-card__index">01</span>
+
+              <span class="cm-action-card__body">
+                <span class="cm-action-card__title">Otimizar PC com IA • Prompts</span>
+                <span class="cm-action-card__meta">Material exclusivo • Abrir guia</span>
+              </span>
+
+              <span class="cm-action-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7 17L17 7M17 7H8.5M17 7V15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </button>
+          </li>
+
+          <!-- Botão dedicado para o Instagram -->
+          <li class="cm-links__item" data-reveal>
+            <a
+              href="https://instagram.com/caiomrlo.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="cm-action-card cm-action-card--social"
+              data-magnetic
+            >
+              <span class="cm-action-card__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="2.75" y="2.75" width="18.5" height="18.5" rx="5.25" stroke="currentColor" stroke-width="1.75"/>
+                  <circle cx="12" cy="12" r="4.25" stroke="currentColor" stroke-width="1.75"/>
+                  <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor"/>
+                </svg>
+              </span>
+
+              <span class="cm-action-card__body">
+                <span class="cm-action-card__title">Instagram</span>
+                <span class="cm-action-card__meta">@caiomrlo.dev</span>
+              </span>
+
+              <span class="cm-action-card__arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M7 17L17 7M17 7H8.5M17 7V15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </section>
+
+    <!-- Minimal Footer -->
+    <footer class="cm-footer" data-reveal>
+      <span class="cm-footer__copy">© <span id="currentYear">2026</span> Caio Murillo Dev</span>
+    </footer>
+  </main>
+
+  <!--
+    MODAL FULL-SCREEN REUTILIZÁVEL
+    Ocupa 100vw x 100dvh, fundo totalmente opaco (nada atrás aparece).
+    O conteúdo é injetado dinamicamente via assets/js/main.js.
+  -->
+  <div
+    class="cm-modal"
+    id="resourceModal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="cm-modal__backdrop" aria-hidden="true">
+      <div class="cm-modal__glow"></div>
+      <div class="cm-modal__grain"></div>
+    </div>
+
+    <div class="cm-modal__shell">
+      <!-- Sticky Top Bar com botão Voltar / Fechar -->
+      <header class="cm-modal__topbar">
+        <button
+          type="button"
+          class="cm-modal__back"
+          data-modal-close
+        >
+          <span class="cm-modal__back-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M19 12H5M5 12L11.5 5.5M5 12L11.5 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="cm-modal__back-label">Voltar ao início</span>
+        </button>
+
+        <button
+          type="button"
+          class="cm-modal__close"
+          data-modal-close
+          aria-label="Fechar material"
+        >
+          <span class="cm-modal__esc" aria-hidden="true">ESC</span>
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </header>
+
+      <!-- Área Scrollável de Conteúdo -->
+      <div class="cm-modal__scroll" id="modalScrollArea">
+        <div class="cm-modal__container">
+          <div class="cm-modal__header" data-modal-animate>
+            <span class="cm-modal__eyebrow" id="modalEyebrow">MATERIAL</span>
+            <h2 class="cm-modal__title" id="modalTitle">Título do Material</h2>
+            <p class="cm-modal__subtitle" id="modalSubtitle"></p>
+          </div>
+
+          <!-- Espaço reservado para o conteúdo dinâmico de cada botão -->
+          <div class="cm-modal__content" id="modalContent"></div>
+
+          <!-- Rodapé interno do modal com retorno rápido -->
+          <div class="cm-modal__footer" data-modal-animate>
+            <button type="button" class="cm-modal__return-btn" data-modal-close>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M19 12H5M5 12L11.5 5.5M5 12L11.5 18.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Voltar para a tela inicial</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GSAP & Plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js" defer></script>
+
+  <!-- Main Script -->
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
