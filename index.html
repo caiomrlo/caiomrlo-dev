@@ -22,11 +22,19 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="cm-body">
-  <!-- Ambient Visual Layer (Full Bleed) -->
+  <!-- Ambient Full-Bleed Photo Background + Dark Radial Vignette -->
   <div class="cm-ambient" aria-hidden="true">
-    <div class="cm-ambient__glow cm-ambient__glow--primary"></div>
-    <div class="cm-ambient__glow cm-ambient__glow--secondary"></div>
-    <div class="cm-ambient__grid"></div>
+    <picture class="cm-ambient__media">
+      <source srcset="assets/img/bg.webp" type="image/webp">
+      <img
+        src="assets/img/bg.jpg"
+        alt=""
+        class="cm-ambient__img"
+        decoding="async"
+        fetchpriority="high"
+      >
+    </picture>
+    <div class="cm-ambient__vignette"></div>
     <div class="cm-ambient__grain"></div>
   </div>
 
@@ -58,17 +66,13 @@
           <h1 class="cm-identity__name" data-reveal>Caio Murillo Dev</h1>
           <p class="cm-identity__bio" data-reveal>
             <span>Desenvolvedor há mais de 8 anos</span>
-            <span class="cm-identity__sub">Conteúdos sobre IA e tecnologia</span>
+            <span>Conteúdos sobre IA e tecnologia</span>
           </p>
         </div>
       </div>
 
       <!-- Curated Materials -->
       <nav class="cm-links" aria-label="Materiais">
-        <div class="cm-links__header" data-reveal>
-          <span class="cm-links__kicker">MATERIAIS</span>
-        </div>
-
         <ul class="cm-links__list">
           <!--
             PADRÃO REUTILIZÁVEL:

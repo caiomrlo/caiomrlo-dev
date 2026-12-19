@@ -115,11 +115,10 @@
       ease: 'none'
     });
 
-    // Gentle ambient glow drift
-    gsap.to('.cm-ambient__glow--primary', {
-      y: 18,
-      scale: 1.06,
-      duration: 7,
+    // Subtle ambient breathing on background photo
+    gsap.to('.cm-ambient__img', {
+      scale: 1.08,
+      duration: 12,
       repeat: -1,
       yoyo: true,
       ease: 'sine.inOut'
