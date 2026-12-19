@@ -1,0 +1,17 @@
+{
+  "name": "caiomrlo-dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page minimalista de perfil e materiais para o link da bio de Caio Murillo Dev.",
+  "scripts": {
+    "start": "npx --yes serve . -l 3000",
+    "dev": "npx --yes serve . -l 3000"
+  },
+  "keywords": [
+    "landing-page",
+    "bio-link",
+    "gsap",
+    "portfolio"
+  ],
+  "author": "Caio Murillo Dev"
+}
