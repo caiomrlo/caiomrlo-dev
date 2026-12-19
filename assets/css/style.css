@@ -143,10 +143,10 @@ img {
   position: absolute;
   inset: 0;
   background: radial-gradient(
-    ellipse 76% 62% at 50% 45%,
-    rgba(5, 6, 9, 0.2) 0%,
-    rgba(5, 6, 9, 0.58) 58%,
-    rgba(5, 6, 9, 0.92) 100%
+    ellipse 74% 60% at 50% 45%,
+    rgba(5, 6, 9, 0.44) 0%,
+    rgba(5, 6, 9, 0.76) 58%,
+    rgba(5, 6, 9, 0.96) 100%
   );
 }
 
@@ -267,13 +267,10 @@ img {
 }
 
 .cm-identity__bio {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
+  max-width: 34ch;
   font-size: clamp(0.92rem, 2vw, 1rem);
   font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.55;
   color: rgba(235, 241, 255, 0.86);
 }
 
@@ -520,17 +517,17 @@ img {
 
 .cm-modal__glow {
   position: absolute;
-  top: -180px;
+  top: -200px;
   left: 50%;
   transform: translateX(-50%);
-  width: min(860px, 120vw);
-  height: 460px;
+  width: min(820px, 120vw);
+  height: 420px;
   border-radius: 50%;
-  filter: blur(120px);
+  filter: blur(130px);
   background: radial-gradient(
     circle,
-    rgba(37, 99, 235, 0.2) 0%,
-    rgba(29, 78, 216, 0.06) 50%,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(148, 163, 184, 0.02) 48%,
     transparent 75%
   );
 }
@@ -673,21 +670,7 @@ img {
 .cm-modal__header {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-}
-
-.cm-modal__eyebrow {
-  display: inline-flex;
-  align-self: flex-start;
-  padding: 0.35rem 0.8rem;
-  border-radius: var(--cm-radius-pill);
-  background: rgba(37, 99, 235, 0.14);
-  border: 1px solid rgba(65, 105, 225, 0.32);
-  font-family: var(--cm-font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  color: var(--cm-royal-light);
+  gap: 0.85rem;
 }
 
 .cm-modal__title {
@@ -740,20 +723,7 @@ img {
 .cm-prompt-card__info {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
   min-width: 0;
-}
-
-.cm-prompt-card__tag {
-  font-family: var(--cm-font-mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  padding: 0.22rem 0.55rem;
-  border-radius: 6px;
-  background: rgba(37, 99, 235, 0.15);
-  color: var(--cm-royal-light);
-  white-space: nowrap;
 }
 
 .cm-prompt-card__title {
@@ -858,40 +828,6 @@ img {
 .cm-modal-link:hover {
   border-color: var(--cm-royal-border);
   background: var(--cm-surface-hover);
-}
-
-/* Modal Footer Return CTA */
-.cm-modal__footer {
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--cm-border);
-  display: flex;
-  justify-content: flex-start;
-}
-
-.cm-modal__return-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.65rem;
-  padding: 0.8rem 1.35rem;
-  border-radius: var(--cm-radius-pill);
-  border: 1px solid var(--cm-border-strong);
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--cm-text-primary);
-  transition: border-color 0.3s var(--cm-ease),
-              background-color 0.3s var(--cm-ease);
-}
-
-.cm-modal__return-btn svg {
-  width: 16px;
-  height: 16px;
-  color: var(--cm-royal-light);
-}
-
-.cm-modal__return-btn:hover {
-  border-color: var(--cm-royal-border);
-  background: rgba(37, 99, 235, 0.14);
 }
 
 /* Responsive Refinements

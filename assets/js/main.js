@@ -20,21 +20,18 @@
    */
   const MODAL_CONTENTS = {
     'otimizar-pc-ia': {
-      eyebrow: 'MATERIAL • 01',
       title: 'Otimizar PC com IA',
       subtitle:
         'Copie e cole os prompts abaixo na sua IA favorita (ChatGPT, Claude ou Gemini) para diagnosticar gargalos e melhorar a performance do seu computador com segurança.',
       blocks: [
         {
           type: 'prompt',
-          tag: 'PROMPT 01',
           title: 'Diagnóstico completo de performance (Windows)',
           content:
             'Atue como um engenheiro especialista em otimização de Windows. Meu PC tem a seguinte configuração: [CPU, RAM, GPU, SSD/HD e versão do Windows]. Meu objetivo principal é [jogos / programação / edição / uso geral]. Liste um passo a passo seguro e reversível para reduzir uso de RAM/CPU em segundo plano, otimizar inicialização e configurar energia sem quebrar recursos essenciais do sistema.'
         },
         {
           type: 'prompt',
-          tag: 'PROMPT 02',
           title: 'Script PowerShell seguro de limpeza',
           content:
             'Gere um script PowerShell comentado e 100% seguro para limpar arquivos temporários, cache do Windows Update e logs antigos, exibindo antes e depois quanto espaço foi liberado. Não remova arquivos pessoais e inclua uma confirmação antes de executar cada etapa.'
@@ -55,7 +52,6 @@
   const yearEl = document.getElementById('currentYear');
   const modal = document.getElementById('resourceModal');
   const modalScrollArea = document.getElementById('modalScrollArea');
-  const modalEyebrow = document.getElementById('modalEyebrow');
   const modalTitle = document.getElementById('modalTitle');
   const modalSubtitle = document.getElementById('modalSubtitle');
   const modalContent = document.getElementById('modalContent');
@@ -163,13 +159,12 @@
       .replace(/'/g, '&#39;');
   }
 
-  function renderBlock(block, index) {
+  function renderBlock(block) {
     if (block.type === 'prompt') {
       return `
         <article class="cm-prompt-card" data-modal-animate>
           <div class="cm-prompt-card__head">
             <div class="cm-prompt-card__info">
-              <span class="cm-prompt-card__tag">${escapeHtml(block.tag || `PROMPT 0${index + 1}`)}</span>
               <h3 class="cm-prompt-card__title">${escapeHtml(block.title)}</h3>
             </div>
             <button
@@ -232,13 +227,12 @@
     const data = MODAL_CONTENTS[contentKey];
     if (!data) return false;
 
-    modalEyebrow.textContent = data.eyebrow || 'MATERIAL';
     modalTitle.textContent = data.title || '';
     modalSubtitle.textContent = data.subtitle || '';
     modalSubtitle.style.display = data.subtitle ? 'block' : 'none';
 
     modalContent.innerHTML = (data.blocks || [])
-      .map((block, index) => renderBlock(block, index))
+      .map((block) => renderBlock(block))
       .join('');
 
     bindCopyButtons();
